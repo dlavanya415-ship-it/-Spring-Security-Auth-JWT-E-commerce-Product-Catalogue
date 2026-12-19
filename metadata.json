@@ -1,0 +1,6 @@
+{
+  "name": "Catalogue Security Workbench",
+  "description": "Spring Boot 3 / Java 21 E-commerce Product Catalogue with stateless JWT authentication, RBAC middleware, 20,000-record simulator, JUnit 5/MockMvc tests, and downloadable Maven project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

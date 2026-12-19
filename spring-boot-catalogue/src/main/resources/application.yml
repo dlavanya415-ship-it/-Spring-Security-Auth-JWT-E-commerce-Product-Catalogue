@@ -1,0 +1,77 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+    whitelabel:
+      enabled: false
+  tomcat:
+    max-http-form-post-size: 64KB
+    max-swallow-size: 64KB
+
+spring:
+  application:
+    name: ecommerce-product-catalogue
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    default-property-inclusion: non_null
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+catalogue:
+  security:
+    jwt:
+      # Required at runtime via JWT_SECRET (>= 32 bytes / 256 bits).
+      # Must NOT be hardcoded in production deployments.
+      secret: ${JWT_SECRET:}
+      issuer: ${JWT_ISSUER:ecommerce-catalogue-api}
+      ttl-seconds: ${JWT_TTL_SECONDS:900}
+      clock-skew-seconds: ${JWT_CLOCK_SKEW_SECONDS:30}
+      max-header-bytes: ${JWT_MAX_HEADER_BYTES:4096}
+    cors:
+      allowed-origins:
+        - ${CORS_ALLOWED_ORIGIN_1:http://localhost:3000}
+        - ${CORS_ALLOWED_ORIGIN_2:http://localhost:8080}
+    users:
+      # Pre-hashed BCrypt digests supplied via environment in production.
+      # For local dev/demo startup, run.sh can inject temporary hashes.
+      admin-username: ${APP_ADMIN_USERNAME:admin}
+      admin-password-hash: ${APP_ADMIN_PASSWORD_HASH:}
+      user-username: ${APP_USER_USERNAME:user}
+      user-password-hash: ${APP_USER_PASSWORD_HASH:}
+
+  seed:
+    enabled: ${CATALOGUE_SEED_ENABLED:true}
+    count: ${CATALOGUE_SEED_COUNT:20000}
+    random-seed: ${CATALOGUE_SEED_RANDOM_SEED:42}
+
+  query:
+    default-page: 0
+    default-size: 25
+    max-size: 100
+    max-page: 10000
+    max-search-length: 80
+    max-category-length: 40
+    max-sort-fields: 2
+    max-price: 1000000.00
+    max-request-body-bytes: 16384
+
+  performance:
+    budgets:
+      seed-ms: ${PERF_BUDGET_SEED_MS:2500}
+      query-ms: ${PERF_BUDGET_QUERY_MS:50}
+      filter-and-sort-ms: ${PERF_BUDGET_FILTER_SORT_MS:75}
+      lookup-ms: ${PERF_BUDGET_LOOKUP_MS:5}
+      auth-ms: ${PERF_BUDGET_AUTH_MS:300}
+      jwt-verify-ms: ${PERF_BUDGET_JWT_VERIFY_MS:5}
+
+logging:
+  level:
+    root: INFO
+    com.example.catalogue: INFO
+    org.springframework.security: WARN

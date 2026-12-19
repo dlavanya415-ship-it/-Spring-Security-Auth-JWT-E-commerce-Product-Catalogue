@@ -1,0 +1,38 @@
+catalogue:
+  security:
+    jwt:
+      secret: test-profile-hmac-signing-key-placeholder-change-via-env-0123456789
+      issuer: catalogue-test-suite
+      ttl-seconds: 300
+      clock-skew-seconds: 5
+      max-header-bytes: 4096
+    cors:
+      allowed-origins:
+        - http://localhost:3000
+    users:
+      admin-username: testadmin
+      admin-password-hash: ""
+      user-username: testuser
+      user-password-hash: ""
+  seed:
+    enabled: false
+    count: 20000
+    random-seed: 42
+  query:
+    default-page: 0
+    default-size: 25
+    max-size: 100
+    max-page: 10000
+    max-search-length: 80
+    max-category-length: 40
+    max-sort-fields: 2
+    max-price: 1000000.00
+    max-request-body-bytes: 16384
+  performance:
+    budgets:
+      seed-ms: 3000
+      query-ms: 75
+      filter-and-sort-ms: 120
+      lookup-ms: 10
+      auth-ms: 500
+      jwt-verify-ms: 10
